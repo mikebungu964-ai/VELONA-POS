@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velora POS | Point of Sale</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">V</span>
+            VELORA<span class="brand-dot">.</span>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+            <button class="nav-link active" data-page="pos">▦ &nbsp; Point of Sale</button>
+            <button class="nav-link" data-page="orders">▤ &nbsp; Orders</button>
+            <button class="nav-link" data-page="products">◇ &nbsp; Products</button>
+            <button class="nav-link" data-page="reports">▥ &nbsp; Reports</button>
+        </nav>
+
+        <div class="profile">
+            <div class="avatar">A</div>
+            <div>
+                <strong>Bungu Mike T</strong>
+                <small>Store Administrator</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="greeting">GOOD MORNING, Mike</p>
+                <h1 id="pageTitle">Point of Sale</h1>
+            </div>
+            <div class="date" id="currentDate"></div>
+        </header>
+
+        <section id="posPage">
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Today's Sales</span>
+                    <h2 id="salesStat">$0.00</h2>
+                    <small>Completed transactions</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Orders Today</span>
+                    <h2 id="ordersStat">0</h2>
+                    <small>Receipts issued today</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Products</span>
+                    <h2 id="productsStat">12</h2>
+                    <small>Catalogue inventory</small>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>Browse Products</h2>
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+
+            <div class="categories" id="categories"></div>
+
+            <div class="products-grid" id="productsGrid"></div>
+
+        </section>
+
+        <section id="otherPage" class="other-page"></section>
+
+    </main>
+
+    <aside class="cart-panel">
+
+        <div class="cart-heading">
+            <h2>Current Order</h2>
+            <span id="cartCount">0 items</span>
+        </div>
+
+        <div class="customer">
+            <span>Customer</span>
+            <strong>Walk-in Customer</strong>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+            <div class="empty-cart">
+                <span>🛍️</span>
+                <p>Your basket is empty</p>
+                <small>Add products to get started</small>
+            </div>
+        </div>
+
+        <div class="totals">
+            <div>
+                <span>Subtotal</span>
+                <strong id="subtotal">$0.00</strong>
+            </div>
+
+            <div>
+                <span>Tax</span>
+                <strong id="tax">$0.00</strong>
+            </div>
+
+            <div class="grand-total">
+                <span>Total Due</span>
+                <strong id="total">$0.00</strong>
+            </div>
+        </div>
+
+        <button class="checkout-btn" id="checkoutBtn">
+            Proceed to Payment →
+        </button>
+
+        <button class="clear-btn" id="clearCart">
+            Clear Current Order
+        </button>
+
+    </aside>
+
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+
+    <div class="modal">
+
+        <h2>Complete Payment</h2>
+        <p>Confirm payment details below.</p>
+
+        <div class="payment-total">
+            <span>Amount Due</span>
+            <strong id="modalTotal">$0.00</strong>
+        </div>
+
+        <label>Payment Method</label>
+        <select id="paymentMethod">
+            <option>Cash</option>
+            <option>Card</option>
+            <option>Mobile Money</option>
+            <option>Bank Transfer</option>
+        </select>
+
+        <label>Amount Tendered</label>
+        <input type="number" id="amountTendered" min="0" step="0.01">
+
+        <div id="receipt" class="receipt"></div>
+
+        <div class="modal-actions">
+            <button id="cancelPayment">Cancel</button>
+            <button id="confirmPayment">Confirm Payment</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
